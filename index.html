@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b68">
+<title>奥多摩・大月 旅行行程</title>
+<style>
+:root { color-scheme: light; --ink:#18232d; --muted:#60717d; --line:#dbe4e9; --blue:#174b68; --paper:#f4f7f9; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif; line-height:1.6; }
+header { background:var(--blue); color:white; padding:26px 18px 22px; }
+header .eyebrow { font-size:13px; opacity:.85; letter-spacing:.08em; }
+h1 { font-size:25px; margin:4px 0 0; }
+main { max-width:760px; margin:0 auto; padding:18px 14px 40px; }
+.notice { background:#fff8e8; border:1px solid #f0dba9; border-radius:12px; padding:12px 14px; margin-bottom:16px; font-size:14px; }
+.item { background:white; border:1px solid var(--line); border-radius:14px; padding:15px; margin:12px 0; box-shadow:0 2px 7px #17384a0a; }
+.item h2 { margin:0 0 9px; font-size:17px; }
+.pair { display:grid; grid-template-columns:88px 1fr; gap:5px 10px; font-size:14px; }
+.label { color:var(--muted); }
+.time { color:var(--blue); font-weight:700; font-variant-numeric:tabular-nums; }
+.note { margin-top:10px; padding:9px 11px; background:#f2f6f8; border-radius:9px; font-size:13px; }
+.banner { border-left:4px solid #d28a27; background:#fff; padding:10px 13px; border-radius:8px; margin:12px 0; font-weight:600; }
+footer { color:var(--muted); text-align:center; font-size:12px; padding:18px; }
+@media (min-width:620px) { .item { padding:18px 20px; } .pair { grid-template-columns:105px 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="eyebrow">TRAVEL ITINERARY</div><h1>奥多摩・大月 旅行行程</h1></header>
+<main id="content">
+<div class="notice">スマートフォンで読みやすいように、Excelの内容を項目ごとに整理して表示しています。</div>
+</main>
+<footer>このページはExcelの行程表をもとに作成しています。</footer>
+<script>
+const rows = [{"row": 1, "cells": ["一日目", "", "", "", "", "", "", "", ""]}, {"row": 2, "cells": ["バス路線", "", "バス停", "", "時刻", "", "備考", "", ""]}, {"row": 3, "cells": ["青梅線(電車）", "", "福生-青梅", "", "08:18発-08:31着", "", "", "", ""]}, {"row": 4, "cells": ["", "", "青梅-奥多摩", "", "08:37発-09:17着", "", "12月11日・1月14・15・18・19日は運休", "", ""]}, {"row": 5, "cells": ["西東京バス奥１２系統", "", "奥多摩駅-小菅の湯", "", "10:05発-11:05着", "", "土休日のみ運行（平日運休）", "", ""]}, {"row": 6, "cells": ["富士急行バス大月駅〜", "", "小菅の湯-大月", "", "14:41発-15:41着", "", "昼ごはんなどの休憩時間あり", "", ""]}, {"row": 7, "cells": ["大月〜湯〜小菅の湯系統", "", "", "", "", "", "定休日注意", "", ""]}, {"row": 8, "cells": ["大月ではどのくらい滞在しても構わないが到着時間を確認すること", "", "", "", "", "", "", "", ""]}, {"row": 9, "cells": ["中央本線(電車)", "", "大月-高尾", "", "16:13発-16:56着", "", "", "", ""]}, {"row": 10, "cells": ["↑乗り換え不要↓", "", "", "", "", "", "", "", ""]}, {"row": 11, "cells": ["中央線(電車)", "", "高尾-八王子", "", "16:57発-17:03着", "", "", "", ""]}, {"row": 12, "cells": ["八高線(電車)", "", "八王子-拝島", "", "17:05発-17:22着", "", "乗換が2分なので注意", "", ""]}, {"row": 13, "cells": ["青梅線(電車）", "", "拝島-福生", "", "17:25発-17:29着", "", "", "", ""]}];
+const root = document.getElementById('content');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for (const r of rows) {
+  const c = r.cells;
+  const nonempty = c.filter(x => x.trim() !== '');
+  if (r.row === 1) continue;
+  if (r.row === 2) continue;
+  if (r.row === 8 || (r.row === 10)) {
+    const msg = nonempty.join(' ');
+    if (msg) {
+      const div = document.createElement('div');
+      div.className = 'banner';
+      div.textContent = msg;
+      root.appendChild(div);
+    }
+    continue;
+  }
+  if (!nonempty.length) continue;
+  const route = c[0].trim();
+  const stops = c[2].trim();
+  const time = c[4].trim();
+  const note = c.slice(6).filter(x => x.trim()).join(' ');
+  const card = document.createElement('section');
+  card.className = 'item';
+  const heading = route || (stops ? '続きの区間' : '行程');
+  card.innerHTML = `<h2>${esc(heading)}</h2><div class="pair">
+    <div class="label">区間・停留所</div><div>${esc(stops || '—')}</div>
+    <div class="label">時刻</div><div class="time">${esc(time || '—')}</div>
+  </div>${note ? `<div class="note">備考：${esc(note)}</div>` : ''}`;
+  root.appendChild(card);
+}
+</script>
+</body>
+</html>
